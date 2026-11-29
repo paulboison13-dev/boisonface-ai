@@ -1,8 +1,8 @@
 // src/utils/modelHelper.js
 import * as ort from 'onnxruntime-web';
 
-// Serve the runtime's WASM binaries from Vite's public directory.
-ort.env.wasm.wasmPaths = '/';
+// Tell ONNX to look for the files at the root of the website
+ort.env.wasm.wasmPaths = '/'; 
 
 // Your Hugging Face Model URL
 const MODEL_URL = 'https://huggingface.co/Paulboison/BoisonFace-AI/resolve/main/paulboison.onnx';
