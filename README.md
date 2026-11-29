@@ -21,7 +21,7 @@
     *   **Confidence Threshold:** Detections only render if confidence is > 76%.
     *   **Class Filtering:** The UI completely ignores "Other Persons."
     *   **Single-Target Tracking:** Scans 8,400 anchor boxes but only draws the single highest-confidence bounding box to prevent duplicate detections.
-*   **Premium UI:** A sleek, dark-mode glassmorphism dashboard utilizing a custom color palette (Orange, Sea Blue, Lime, Pink, White).
+*   **Premium UI:** A sleek, dashboard utilizing a custom color palette (Orange, Sea Blue, Lime, Pink, White).
 
 ---
 
