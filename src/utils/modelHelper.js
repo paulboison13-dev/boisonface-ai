@@ -1,14 +1,25 @@
 // src/utils/modelHelper.js
 import * as ort from 'onnxruntime-web';
 
-ort.env.wasm.wasmPaths = '/node_modules/onnxruntime-web/dist/';
+// In production (Vercel), ONNX runtime needs to know where its WASM files are.
+// We'll use a CDN for production, but keep local paths for development.
+if (import.meta.env.PROD) {
+  ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.0/dist/';
+} else {
+  ort.env.wasm.wasmPaths = '/node_modules/onnxruntime-web/dist/';
+}
+
+// Your Hugging Face Model URL
+const MODEL_URL = 'https://huggingface.co/Paulboison/BoisonFace-AI/resolve/main/paulboison.onnx';
 
 export async function loadModel() {
   try {
-    const session = await ort.InferenceSession.create('/models/paulboison.onnx', {
+    console.log("Downloading model from Hugging Face...");
+    const session = await ort.InferenceSession.create(MODEL_URL, {
       executionProviders: ['wasm'],
       graphOptimizationLevel: 'all'
     });
+    console.log("Model loaded successfully!");
     return session;
   } catch (error) {
     console.error("Failed to load model:", error);
