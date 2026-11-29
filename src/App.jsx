@@ -173,7 +173,7 @@ function App() {
               </div>
 
               <h2>
-                Your AI Detection <span>Workspace</span>
+                Welcome To <span>BoisonFaceAi</span>
               </h2>
 
               <p>
