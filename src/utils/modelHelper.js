@@ -1,13 +1,8 @@
 // src/utils/modelHelper.js
 import * as ort from 'onnxruntime-web';
 
-// In production (Vercel), ONNX runtime needs to know where its WASM files are.
-// We'll use a CDN for production, but keep local paths for development.
-if (import.meta.env.PROD) {
-  ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.0/dist/';
-} else {
-  ort.env.wasm.wasmPaths = '/node_modules/onnxruntime-web/dist/';
-}
+// Serve the runtime's WASM binaries from Vite's public directory.
+ort.env.wasm.wasmPaths = '/';
 
 // Your Hugging Face Model URL
 const MODEL_URL = 'https://huggingface.co/Paulboison/BoisonFace-AI/resolve/main/paulboison.onnx';
