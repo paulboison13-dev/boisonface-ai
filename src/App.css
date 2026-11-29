@@ -1695,464 +1695,264 @@ button.btn-secondary {
 }
 
 
-/* =========================================================
-   BOISONFACE AI — MOBILE REDESIGN
-   Desktop styles remain unchanged
-   ========================================================= */
+/* =====================================================
+   MOBILE LAYOUT FIX — CORRECT WIDTH & OVERFLOW
+   ===================================================== */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
 
-  /* Main page */
-  body {
-    overflow-x: hidden;
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
   }
 
   .app-container {
-    overflow-x: hidden;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
   }
 
   .sidebar {
     display: none !important;
-  }
-
-  .sidebar-overlay {
-    display: none !important;
+    width: 0 !important;
   }
 
   .main-content {
+    display: block !important;
     width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     margin: 0 !important;
-    min-width: 0;
+    padding: 0 !important;
+    overflow-x: clip !important;
   }
 
-  /* Modern mobile header */
   .mobile-header {
-    height: 62px;
-    padding: 0 17px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #e8f0f5;
-  }
-
-  .mobile-menu-toggle {
-    display: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    padding: 0 16px !important;
   }
 
   .mobile-brand {
-    font-size: 1rem;
-    letter-spacing: -0.3px;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
-  .mobile-header > * {
-    flex-shrink: 0;
-  }
-
-  /* Remove the unnecessary desktop topbar */
-  .topbar {
-    display: none !important;
-  }
-
-  /* Content spacing */
   .content-area {
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    padding: 15px 14px 120px !important;
-    margin: 0 auto;
-    box-sizing: border-box;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 15px 14px 125px !important;
+    overflow-x: clip !important;
   }
 
-  /* Welcome section */
+  /* Hero banner */
   .welcome-banner {
-    padding: 20px 18px;
-    border-radius: 20px;
-    min-height: auto;
-    margin-bottom: 18px;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 20px !important;
+    margin: 0 0 18px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+
+  .welcome-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
   }
 
   .welcome-copy h2 {
-    font-size: 1.4rem;
-    line-height: 1.25;
-    margin-top: 10px;
+    font-size: 1.45rem !important;
+    overflow-wrap: break-word;
   }
 
   .welcome-copy p {
-    font-size: 0.78rem;
-    line-height: 1.65;
-    margin-top: 8px;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 0.8rem !important;
   }
 
   .welcome-art {
     display: none !important;
   }
 
-  .welcome-eyebrow {
-    font-size: 0.58rem;
-    letter-spacing: 0.7px;
-  }
-
-  /* Bottom mobile navigation */
+  /* Navigation */
   .workspace-switcher {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    z-index: 999;
-
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+
     margin: 0 !important;
+    padding: 7px !important;
+    gap: 4px !important;
 
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
-
-    padding: 8px;
-    border-radius: 22px;
-
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(20px);
-
-    border: 1px solid #e0ebf2;
-    box-shadow: 0 8px 35px rgba(12, 55, 82, 0.15);
+    background: rgba(255, 255, 255, 0.97) !important;
+    border: 1px solid #e2ebf1 !important;
+    border-radius: 23px !important;
+    box-shadow: 0 8px 30px rgba(12, 55, 82, 0.14) !important;
+    z-index: 999 !important;
   }
 
   .workspace-tab {
+    display: flex !important;
+    width: 100% !important;
     min-width: 0 !important;
-    width: 100%;
-    flex: none !important;
+    max-width: 100% !important;
+    flex: initial !important;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
 
-    gap: 5px;
-    padding: 11px 4px;
-
-    border: none !important;
-    border-radius: 15px;
-
-    background: transparent;
-    box-shadow: none !important;
-
-    color: #8296a5;
-    font-size: 0.65rem;
-    font-weight: 700;
-    white-space: nowrap;
+    padding: 11px 2px !important;
+    gap: 5px !important;
+    border-radius: 15px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    font-size: 0.65rem !important;
   }
 
   .workspace-tab svg {
-    width: 21px;
-    height: 21px;
+    width: 21px !important;
+    height: 21px !important;
+    flex-shrink: 0 !important;
   }
 
-  .workspace-tab.active {
-    background: #eaf5fb;
-    color: #087fa5;
-  }
-
-  .workspace-tab.webcam-tab.active {
-    background: #fff0e2;
-    color: #ef811e;
-  }
-
-  .workspace-tab.upload-tab.active {
-    background: #e5f5fc;
-    color: #087fa5;
-  }
-
-  .tab-indicator {
-    display: none !important;
-  }
-
-  /* Main workspace */
+  /* Workspace cards */
   .workspace-card {
-    padding: 16px;
-    border-radius: 21px;
-    border: 1px solid #e1edf4;
-    background: #ffffff;
-    box-shadow: 0 4px 18px rgba(12, 55, 82, 0.04);
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
   }
 
-  /* Headings */
-  .section-heading {
-    gap: 10px;
-    margin-bottom: 17px;
+  /* All layouts become one column */
+  .webcam-layout,
+  .capture-layout,
+  .image-analysis-layout,
+  .workspace-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 14px !important;
   }
 
-  .section-heading h3 {
-    font-size: 1rem;
-    line-height: 1.4;
+  /* Remove inherited desktop grid sizing */
+  .webcam-layout > *,
+  .capture-layout > *,
+  .image-analysis-layout > *,
+  .workspace-layout > *,
+  .workspace-card > *,
+  .content-area > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
   }
 
-  .section-heading p {
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
-
-  .section-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-  }
-
-  /* Camera preview */
-  .webcam-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
+  /* Camera */
   .video-wrapper {
-    width: 100%;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
-    border-radius: 19px;
-    background: #eaf4fa;
-    border: 1px solid #d8e8f1;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
   }
 
-  .placeholder {
-    padding: 15px;
-    gap: 10px;
-  }
-
-  .placeholder-icon {
-    width: 65px;
-    height: 65px;
-    border-radius: 20px;
-  }
-
-  .placeholder h4 {
-    font-size: 0.92rem;
-  }
-
-  .placeholder p {
-    font-size: 0.74rem;
-    line-height: 1.6;
-  }
-
-  .preview-label {
-    top: 10px;
-    left: 10px;
-    padding: 7px 10px;
-    font-size: 0.65rem;
-    border-radius: 9px;
-  }
-
-  /* Detection insights */
-  .telemetry-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-
-    padding: 13px;
-    border-radius: 18px;
-  }
-
-  .telemetry-header {
-    padding-bottom: 11px;
-  }
-
-  .telemetry-header h3 {
-    font-size: 0.9rem;
-  }
-
-  .telemetry-stat {
-    padding: 14px;
-    border-radius: 15px;
-    gap: 7px;
-  }
-
-  .stat-label {
-    font-size: 0.72rem;
-  }
-
-  .stat-value {
-    font-size: 1.18rem;
-  }
-
-  .stat-card-top {
-    gap: 8px;
-  }
-
-  .telemetry-note {
-    padding: 10px;
-    font-size: 0.7rem;
-    line-height: 1.6;
-    border-radius: 12px;
-  }
-
-  /* Buttons */
-  .controls {
-    margin-top: 16px;
-    width: 100%;
-  }
-
-  button.btn-primary,
-  button.btn-danger,
-  button.btn-secondary {
-    width: 100%;
-    min-height: 49px;
-    padding: 14px 16px;
-    border-radius: 15px;
-    font-size: 0.84rem;
-  }
-
-  .btn-secondary {
-    margin-top: 13px;
-  }
-
-  /* Image upload */
-  .upload-dropzone {
-    min-height: 220px;
-    padding: 24px 15px;
-    border-radius: 19px;
-  }
-
-  .upload-icon-wrapper {
-    width: 68px;
-    height: 68px;
-    border-radius: 21px;
-    margin-bottom: 13px;
-  }
-
-  .upload-dropzone h3 {
-    font-size: 0.94rem;
-  }
-
-  .upload-dropzone p {
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
-
-  .upload-hint {
-    margin-top: 15px;
-    padding: 10px 15px;
-    border-radius: 11px;
-    font-size: 0.74rem;
-  }
-
-  /* Image preview */
-  .image-preview-container {
-    width: 100%;
-  }
-
-  .image-result-header {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-
-  .image-result-header h3 {
-    font-size: 0.9rem;
-  }
-
-  .image-result-header span {
-    font-size: 0.67rem;
-  }
-
-  .image-preview-wrapper {
-    padding: 8px;
-    border-radius: 17px;
-  }
-
-  .image-preview-container canvas {
-    width: 100%;
+  video,
+  canvas,
+  img {
     max-width: 100%;
-    max-height: 420px;
-    border-radius: 12px;
   }
 
-  /* Detection results */
+  /* Insights */
+  .telemetry-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .telemetry-stat,
+  .telemetry-note {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Upload section */
+  .upload-dropzone {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Result cards */
   .success-card,
-  .error-card {
-    padding: 21px 15px;
-    margin-top: 17px;
-    border-radius: 19px;
-    gap: 10px;
-  }
-
-  .success-card .result-icon-wrapper,
-  .error-card .result-icon-wrapper {
-    width: 56px;
-    height: 56px;
-    border-radius: 17px;
-  }
-
-  .success-card h4,
-  .error-card h4 {
-    font-size: 1rem;
-  }
-
-  .success-card p,
-  .error-card p {
-    font-size: 0.77rem;
-    line-height: 1.7;
-  }
-
-  .confidence-badge {
-    padding: 9px 13px;
-    font-size: 0.75rem;
-  }
-
-  .processing-text {
-    font-size: 0.78rem;
+  .error-card,
+  .image-result,
+  .result-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
 
   /* Footer */
   .main-footer {
-    margin-top: 5px;
-    padding: 15px 0 0;
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-    font-size: 0.68rem;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 15px 0 0 !important;
   }
 
-  /* Toast */
-  .live-toast {
-    max-width: calc(100% - 30px);
-    white-space: normal;
-    text-align: center;
-    bottom: 15px;
-    font-size: 0.73rem;
-    padding: 10px 14px;
-  }
-}
-
-/* Extra small phones */
-@media (max-width: 380px) {
-
-  .content-area {
-    padding-left: 11px !important;
-    padding-right: 11px !important;
+  /* Prevent individual elements from pushing the page sideways */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  span {
+    overflow-wrap: anywhere;
   }
 
-  .workspace-card {
-    padding: 13px;
-  }
-
-  .workspace-switcher {
-    left: 8px;
-    right: 8px;
-    padding: 6px;
-  }
-
-  .workspace-tab {
-    font-size: 0.6rem;
-    padding: 10px 3px;
-  }
-
-  .workspace-tab svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .welcome-copy h2 {
-    font-size: 1.28rem;
+  /* Buttons */
+  .controls,
+  .controls button,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }

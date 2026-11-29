@@ -4,10 +4,7 @@ import {
   ScanFace,
   Camera,
   Image as ImageIcon,
-  LayoutDashboard,
   Sparkles,
-  Menu,
-  X,
   CircleHelp
 } from 'lucide-react';
 
@@ -21,7 +18,6 @@ function App() {
   const [session, setSession] = useState(null);
   const [status, setStatus] = useState('Initializing AI...');
   const [activeTab, setActiveTab] = useState('webcam');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     async function init() {
@@ -30,6 +26,7 @@ function App() {
         setSession(loadedSession);
         setStatus('System Online');
       } catch (error) {
+        console.error('Model initialization failed:', error);
         setStatus('System Error');
       }
     }
@@ -39,7 +36,6 @@ function App() {
 
   const changeTab = (tab) => {
     setActiveTab(tab);
-    setMobileMenuOpen(false);
   };
 
   const getTabTitle = () => {
@@ -52,25 +48,20 @@ function App() {
   return (
     <div className="app-container">
 
-      {/* Mobile Header */}
+      {/* Header */}
       <header className="mobile-header">
-        <button
-          className="mobile-menu-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-
         <div className="mobile-brand">
-          <ScanFace size={24} />
-          <span>BoisonFace <b>AI</b></span>
+          <ScanFace size={25} />
+          <span>
+            BoisonFace <b>AI</b>
+          </span>
         </div>
 
         <span className={`status-dot ${session ? 'online' : 'offline'}`} />
       </header>
 
-      {/* Sidebar */}
-      <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
+      {/* Desktop Sidebar */}
+      <aside className="sidebar">
 
         <div className="sidebar-brand">
           <div className="brand-mark">
@@ -78,7 +69,9 @@ function App() {
           </div>
 
           <div className="brand-text">
-            <h1>BoisonFace <span>AI</span></h1>
+            <h1>
+              BoisonFace <span>AI</span>
+            </h1>
             <p>Face Intelligence</p>
           </div>
         </div>
@@ -86,14 +79,6 @@ function App() {
         <div className="sidebar-label">WORKSPACE</div>
 
         <nav className="sidebar-menu">
-
-          <button
-            className={`sidebar-item ${activeTab === 'webcam' ? 'active' : ''}`}
-            onClick={() => changeTab('webcam')}
-          >
-            <LayoutDashboard size={19} />
-            <span>Dashboard</span>
-          </button>
 
           <button
             className={`sidebar-item ${activeTab === 'webcam' ? 'active' : ''}`}
@@ -132,6 +117,7 @@ function App() {
 
           <div>
             <p>AI Model Status</p>
+
             <span className="sidebar-status">
               <span className={`status-dot ${session ? 'online' : 'offline'}`} />
               {status}
@@ -140,6 +126,7 @@ function App() {
         </div>
 
         <div className="sidebar-bottom">
+
           <div className="sidebar-help">
             <CircleHelp size={18} />
             <span>Personal Face Detection</span>
@@ -153,21 +140,14 @@ function App() {
 
             <p>Powered by BoisonTech</p>
           </div>
+
         </div>
-
       </aside>
-
-      {/* Mobile Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="sidebar-overlay"
-          onClick={() => setMobileMenuOpen(false)}
-        />
-      )}
 
       {/* Main Content */}
       <main className="main-content">
 
+        {/* Desktop Topbar */}
         <div className="topbar">
           <div className="topbar-breadcrumb">
             <span>Workspace</span>
@@ -183,9 +163,10 @@ function App() {
 
         <div className="content-area">
 
-          {/* Dashboard Welcome */}
+          {/* Welcome Banner */}
           <section className="welcome-banner">
             <div className="welcome-copy">
+
               <div className="welcome-eyebrow">
                 <Sparkles size={14} />
                 INTELLIGENT FACE RECOGNITION
@@ -199,19 +180,22 @@ function App() {
                 Detect Paul Boison using a trained computer vision model.
                 Analyze images or start real-time camera detection.
               </p>
+
             </div>
 
             <div className="welcome-art">
               <div className="art-circle art-circle-one" />
               <div className="art-circle art-circle-two" />
+
               <ScanFace size={64} strokeWidth={1.4} />
+
               <span className="art-sparkle sparkle-one">✦</span>
               <span className="art-sparkle sparkle-two">✧</span>
             </div>
           </section>
 
-          {/* Centered Tabs */}
-          <div className="workspace-switcher">
+          {/* Workspace Navigation */}
+          <nav className="workspace-switcher">
 
             <button
               className={`workspace-tab ${activeTab === 'webcam' ? 'active webcam-tab' : ''}`}
@@ -219,7 +203,10 @@ function App() {
             >
               <Camera size={19} />
               <span>Live Webcam</span>
-              {activeTab === 'webcam' && <span className="tab-indicator" />}
+
+              {activeTab === 'webcam' && (
+                <span className="tab-indicator" />
+              )}
             </button>
 
             <button
@@ -228,7 +215,10 @@ function App() {
             >
               <ImageIcon size={19} />
               <span>Image Analysis</span>
-              {activeTab === 'upload' && <span className="tab-indicator" />}
+
+              {activeTab === 'upload' && (
+                <span className="tab-indicator" />
+              )}
             </button>
 
             <button
@@ -237,10 +227,13 @@ function App() {
             >
               <ScanFace size={19} />
               <span>Capture Image</span>
-              {activeTab === 'capture' && <span className="tab-indicator" />}
+
+              {activeTab === 'capture' && (
+                <span className="tab-indicator" />
+              )}
             </button>
 
-          </div>
+          </nav>
 
           {/* Application Workspace */}
           <section className="workspace-card">
