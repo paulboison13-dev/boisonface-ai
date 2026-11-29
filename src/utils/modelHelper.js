@@ -2,7 +2,7 @@
 import * as ort from 'onnxruntime-web';
 
 // Tell ONNX to look for the files at the root of the website
-ort.env.wasm.wasmPaths = '/'; 
+ort.env.wasm.wasmPaths = '/';
 
 // Your Hugging Face Model URL
 const MODEL_URL = 'https://huggingface.co/Paulboison/BoisonFace-AI/resolve/main/paulboison.onnx';
